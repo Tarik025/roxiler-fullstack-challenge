@@ -155,46 +155,53 @@ const AdminUsersPage = () => {
   };
 
   const sortArrow = (field) => {
-    if (sortBy !== field) return "";
-    return order === "asc" ? " ↑" : " ↓";
+    const active = sortBy === field;
+    const arrow = active ? order === "asc" ? "↑" : "↓" : "↕";
+
+    return (
+      <span className={active ? "ml-1 text-blue-700" : "ml-1 text-gray-400"}>
+        {arrow}
+      </span>
+    );
   };
 
   return (
-    <section className="space-y-8">
+    <section className="space-y-6">
       <div>
-        <h1 className="mb-4 text-xl font-semibold">Users</h1>
-        <form className="grid gap-3 border-y border-gray-200 py-4 sm:grid-cols-2" onSubmit={handleCreateUser} noValidate>
-          <h2 className="text-base font-medium sm:col-span-2">Add a user</h2>
+        <h1 className="mb-1 text-2xl font-semibold text-gray-800">Users</h1>
+        <p className="mb-4 text-sm text-gray-600">Add accounts or find an existing user.</p>
+        <form className="grid gap-4 rounded border border-gray-300 bg-white p-4 sm:grid-cols-2" onSubmit={handleCreateUser} noValidate>
+          <h2 className="text-base font-semibold sm:col-span-2">Add a user</h2>
           <div>
-            <label className="mb-1 block text-sm" htmlFor="user-name">Name</label>
-            <input className="w-full rounded border border-gray-300 px-3 py-2 text-sm" id="user-name" maxLength={60} name="name" onChange={handleFormChange} value={form.name} />
+            <label className="mb-1 block text-sm font-medium" htmlFor="user-name">Name</label>
+            <input className="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none" id="user-name" maxLength={60} name="name" onChange={handleFormChange} value={form.name} />
             {formErrors.name && <p className="mt-1 text-sm text-red-700">{formErrors.name}</p>}
           </div>
           <div>
-            <label className="mb-1 block text-sm" htmlFor="user-email">Email</label>
-            <input className="w-full rounded border border-gray-300 px-3 py-2 text-sm" id="user-email" name="email" onChange={handleFormChange} type="email" value={form.email} />
+            <label className="mb-1 block text-sm font-medium" htmlFor="user-email">Email</label>
+            <input className="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none" id="user-email" name="email" onChange={handleFormChange} type="email" value={form.email} />
             {formErrors.email && <p className="mt-1 text-sm text-red-700">{formErrors.email}</p>}
           </div>
           <div>
-            <label className="mb-1 block text-sm" htmlFor="user-address">Address</label>
-            <textarea className="w-full rounded border border-gray-300 px-3 py-2 text-sm" id="user-address" maxLength={400} name="address" onChange={handleFormChange} rows={2} value={form.address} />
+            <label className="mb-1 block text-sm font-medium" htmlFor="user-address">Address</label>
+            <textarea className="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none" id="user-address" maxLength={400} name="address" onChange={handleFormChange} rows={2} value={form.address} />
             {formErrors.address && <p className="mt-1 text-sm text-red-700">{formErrors.address}</p>}
           </div>
           <div>
-            <label className="mb-1 block text-sm" htmlFor="user-password">Password</label>
-            <input className="w-full rounded border border-gray-300 px-3 py-2 text-sm" id="user-password" name="password" onChange={handleFormChange} type="password" value={form.password} />
+            <label className="mb-1 block text-sm font-medium" htmlFor="user-password">Password</label>
+            <input className="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none" id="user-password" name="password" onChange={handleFormChange} type="password" value={form.password} />
             {formErrors.password && <p className="mt-1 text-sm text-red-700">{formErrors.password}</p>}
           </div>
           <div>
-            <label className="mb-1 block text-sm" htmlFor="user-role">Role</label>
-            <select className="w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm" id="user-role" name="role" onChange={handleFormChange} value={form.role}>
+            <label className="mb-1 block text-sm font-medium" htmlFor="user-role">Role</label>
+            <select className="w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-600 focus:outline-none" id="user-role" name="role" onChange={handleFormChange} value={form.role}>
               <option value="USER">USER</option>
               <option value="OWNER">OWNER</option>
               <option value="ADMIN">ADMIN</option>
             </select>
           </div>
           <div className="flex items-end">
-            <button className="rounded bg-blue-700 px-4 py-2 text-sm text-white hover:bg-blue-800 disabled:opacity-60" disabled={saving} type="submit">
+            <button className="rounded border border-blue-700 bg-blue-700 px-4 py-2 text-sm text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:border-blue-400 disabled:bg-blue-400" disabled={saving} type="submit">
               {saving ? "Adding..." : "Add user"}
             </button>
           </div>
@@ -204,28 +211,42 @@ const AdminUsersPage = () => {
       </div>
 
       <div>
-        <h2 className="mb-4 text-base font-medium">User list</h2>
-        <form className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" onSubmit={handleApplyFilters}>
-          <input className="rounded border border-gray-300 px-3 py-2 text-sm" name="name" onChange={handleFilterChange} placeholder="Filter by name" value={filters.name} />
-          <input className="rounded border border-gray-300 px-3 py-2 text-sm" name="email" onChange={handleFilterChange} placeholder="Filter by email" value={filters.email} />
-          <input className="rounded border border-gray-300 px-3 py-2 text-sm" name="address" onChange={handleFilterChange} placeholder="Filter by address" value={filters.address} />
-          <select className="rounded border border-gray-300 bg-white px-3 py-2 text-sm" name="role" onChange={handleFilterChange} value={filters.role}>
-            <option value="">All roles</option>
-            <option value="ADMIN">ADMIN</option>
-            <option value="OWNER">OWNER</option>
-            <option value="USER">USER</option>
-          </select>
-          <button className="w-fit rounded border border-gray-300 px-4 py-2 text-sm hover:bg-gray-50" type="submit">Apply filters</button>
+        <h2 className="mb-4 text-lg font-semibold text-gray-800">User list</h2>
+        <form className="mb-4 grid gap-4 rounded border border-gray-300 bg-white p-4 sm:grid-cols-2 lg:grid-cols-5" onSubmit={handleApplyFilters}>
+          <div>
+            <label className="mb-1 block text-sm font-medium" htmlFor="filter-user-name">Name</label>
+            <input className="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none" id="filter-user-name" name="name" onChange={handleFilterChange} value={filters.name} />
+          </div>
+          <div>
+            <label className="mb-1 block text-sm font-medium" htmlFor="filter-user-email">Email</label>
+            <input className="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none" id="filter-user-email" name="email" onChange={handleFilterChange} value={filters.email} />
+          </div>
+          <div>
+            <label className="mb-1 block text-sm font-medium" htmlFor="filter-user-address">Address</label>
+            <input className="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none" id="filter-user-address" name="address" onChange={handleFilterChange} value={filters.address} />
+          </div>
+          <div>
+            <label className="mb-1 block text-sm font-medium" htmlFor="filter-user-role">Role</label>
+            <select className="w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-600 focus:outline-none" id="filter-user-role" name="role" onChange={handleFilterChange} value={filters.role}>
+              <option value="">All roles</option>
+              <option value="ADMIN">ADMIN</option>
+              <option value="OWNER">OWNER</option>
+              <option value="USER">USER</option>
+            </select>
+          </div>
+          <div className="flex items-end">
+            <button className="rounded border border-gray-300 bg-white px-4 py-2 text-sm hover:bg-gray-50" type="submit">Apply filters</button>
+          </div>
         </form>
-        {listError && <p className="mb-3 text-sm text-red-700">{listError}</p>}
-        {loading ? <p className="text-sm">Loading...</p> : (
-          <div className="overflow-x-auto">
-            <table className="min-w-full border-collapse border border-gray-200 text-left text-sm">
-              <thead className="bg-gray-100">
+        {listError && <div className="mb-4 rounded border border-gray-300 bg-white p-4 text-sm text-red-700">{listError}</div>}
+        {loading ? <div className="rounded border border-gray-300 bg-white p-4 text-sm text-gray-600">Loading...</div> : (
+          <div className="overflow-x-auto rounded border border-gray-300 bg-white">
+            <table className="min-w-full border-collapse text-left text-sm">
+              <thead className="bg-gray-100 text-gray-700">
                 <tr>
                   {["name", "email", "address", "role"].map((field) => (
-                    <th className="whitespace-nowrap border-b border-gray-200 px-3 py-2 font-medium" key={field}>
-                      <button className="text-left" onClick={() => handleSort(field)} type="button">
+                    <th className="whitespace-nowrap border-b border-gray-300 px-4 py-3 font-semibold" key={field}>
+                      <button className="cursor-pointer text-left" onClick={() => handleSort(field)} type="button">
                         {field[0].toUpperCase() + field.slice(1)}{sortArrow(field)}
                       </button>
                     </th>
@@ -243,14 +264,14 @@ const AdminUsersPage = () => {
                     role="link"
                     tabIndex={0}
                   >
-                    <td className="border-b border-gray-200 px-3 py-2">{user.name}</td>
-                    <td className="border-b border-gray-200 px-3 py-2">{user.email}</td>
-                    <td className="border-b border-gray-200 px-3 py-2">{user.address}</td>
-                    <td className="border-b border-gray-200 px-3 py-2">{user.role}</td>
+                    <td className="border-b border-gray-200 px-4 py-3">{user.name}</td>
+                    <td className="border-b border-gray-200 px-4 py-3">{user.email}</td>
+                    <td className="border-b border-gray-200 px-4 py-3">{user.address}</td>
+                    <td className="border-b border-gray-200 px-4 py-3">{user.role}</td>
                   </tr>
                 ))}
                 {users.length === 0 && (
-                  <tr><td className="px-3 py-4 text-gray-600" colSpan={4}>No users found.</td></tr>
+                  <tr><td className="px-4 py-3 text-gray-600" colSpan={4}>No users found.</td></tr>
                 )}
               </tbody>
             </table>

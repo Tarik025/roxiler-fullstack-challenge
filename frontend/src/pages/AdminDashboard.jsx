@@ -22,30 +22,35 @@ const AdminDashboard = () => {
   }, []);
 
   if (loading) {
-    return <p className="text-sm">Loading...</p>;
+    return <div className="rounded border border-gray-300 bg-white p-4 text-sm text-gray-600">Loading...</div>;
   }
 
   if (error) {
-    return <p className="text-sm text-red-700">{error}</p>;
+    return (
+      <div className="rounded border border-gray-300 bg-white p-4">
+        <p className="text-sm text-red-700">{error}</p>
+      </div>
+    );
   }
 
   return (
     <section>
-      <h1 className="mb-5 text-xl font-semibold">Admin dashboard</h1>
-      <dl className="grid grid-cols-3 gap-4 border-y border-gray-200 py-4 text-sm">
-        <div>
-          <dt className="text-gray-600">Users</dt>
-          <dd className="mt-1 text-lg font-medium">{totals.users}</dd>
+      <h1 className="mb-1 text-2xl font-semibold text-gray-800">Admin dashboard</h1>
+      <p className="mb-4 text-sm text-gray-600">Totals across the system.</p>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="rounded border border-gray-300 bg-white p-4">
+          <p className="text-3xl font-semibold text-gray-800">{totals.users}</p>
+          <p className="mt-1 text-sm text-gray-600">Users</p>
         </div>
-        <div>
-          <dt className="text-gray-600">Stores</dt>
-          <dd className="mt-1 text-lg font-medium">{totals.stores}</dd>
+        <div className="rounded border border-gray-300 bg-white p-4">
+          <p className="text-3xl font-semibold text-gray-800">{totals.stores}</p>
+          <p className="mt-1 text-sm text-gray-600">Stores</p>
         </div>
-        <div>
-          <dt className="text-gray-600">Ratings</dt>
-          <dd className="mt-1 text-lg font-medium">{totals.ratings}</dd>
+        <div className="rounded border border-gray-300 bg-white p-4">
+          <p className="text-3xl font-semibold text-gray-800">{totals.ratings}</p>
+          <p className="mt-1 text-sm text-gray-600">Ratings</p>
         </div>
-      </dl>
+      </div>
     </section>
   );
 };

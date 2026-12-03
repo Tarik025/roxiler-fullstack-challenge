@@ -72,38 +72,41 @@ const ChangePasswordPage = () => {
   };
 
   return (
-    <section className="max-w-md">
-      <h1 className="mb-5 text-xl font-semibold">Change password</h1>
-      {error && <p className="mb-4 text-sm text-red-700">{error}</p>}
-      <form className="space-y-4" onSubmit={handleSubmit} noValidate>
-        <div>
-          <label className="mb-1 block text-sm" htmlFor="currentPassword">Current password</label>
-          <input
-            className="w-full rounded border border-gray-300 px-3 py-2 text-sm"
-            id="currentPassword"
-            name="currentPassword"
-            onChange={handleChange}
-            type="password"
-            value={form.currentPassword}
-          />
-          {errors.currentPassword && <p className="mt-1 text-sm text-red-700">{errors.currentPassword}</p>}
-        </div>
-        <div>
-          <label className="mb-1 block text-sm" htmlFor="newPassword">New password</label>
-          <input
-            className="w-full rounded border border-gray-300 px-3 py-2 text-sm"
-            id="newPassword"
-            name="newPassword"
-            onChange={handleChange}
-            type="password"
-            value={form.newPassword}
-          />
-          {errors.newPassword && <p className="mt-1 text-sm text-red-700">{errors.newPassword}</p>}
-        </div>
-        <button className="rounded bg-blue-700 px-4 py-2 text-sm text-white hover:bg-blue-800 disabled:opacity-60" disabled={loading} type="submit">
-          {loading ? "Saving..." : "Change password"}
-        </button>
-      </form>
+    <section className="max-w-sm">
+      <h1 className="mb-1 text-2xl font-semibold text-gray-800">Change password</h1>
+      <p className="mb-4 text-sm text-gray-600">Enter your current password and choose a new one.</p>
+      <div className="rounded border border-gray-300 bg-white p-4">
+        {error && <p className="mb-4 text-sm text-red-700">{error}</p>}
+        <form className="space-y-4" onSubmit={handleSubmit} noValidate>
+          <div>
+            <label className="mb-1 block text-sm font-medium" htmlFor="currentPassword">Current password</label>
+            <input
+              className="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
+              id="currentPassword"
+              name="currentPassword"
+              onChange={handleChange}
+              type="password"
+              value={form.currentPassword}
+            />
+            {errors.currentPassword && <p className="mt-1 text-sm text-red-700">{errors.currentPassword}</p>}
+          </div>
+          <div>
+            <label className="mb-1 block text-sm font-medium" htmlFor="newPassword">New password</label>
+            <input
+              className="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
+              id="newPassword"
+              name="newPassword"
+              onChange={handleChange}
+              type="password"
+              value={form.newPassword}
+            />
+            {errors.newPassword && <p className="mt-1 text-sm text-red-700">{errors.newPassword}</p>}
+          </div>
+          <button className="rounded border border-blue-700 bg-blue-700 px-4 py-2 text-sm text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:border-blue-400 disabled:bg-blue-400" disabled={loading} type="submit">
+            {loading ? "Saving..." : "Change password"}
+          </button>
+        </form>
+      </div>
     </section>
   );
 };

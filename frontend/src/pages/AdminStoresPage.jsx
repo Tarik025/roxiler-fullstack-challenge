@@ -142,34 +142,41 @@ const AdminStoresPage = () => {
   };
 
   const sortArrow = (field) => {
-    if (sortBy !== field) return "";
-    return order === "asc" ? " ↑" : " ↓";
+    const active = sortBy === field;
+    const arrow = active ? order === "asc" ? "↑" : "↓" : "↕";
+
+    return (
+      <span className={active ? "ml-1 text-blue-700" : "ml-1 text-gray-400"}>
+        {arrow}
+      </span>
+    );
   };
 
   return (
-    <section className="space-y-8">
+    <section className="space-y-6">
       <div>
-        <h1 className="mb-4 text-xl font-semibold">Stores</h1>
-        <form className="grid gap-3 border-y border-gray-200 py-4 sm:grid-cols-2" onSubmit={handleCreateStore} noValidate>
-          <h2 className="text-base font-medium sm:col-span-2">Add a store</h2>
+        <h1 className="mb-1 text-2xl font-semibold text-gray-800">Stores</h1>
+        <p className="mb-4 text-sm text-gray-600">Add stores and find existing ones.</p>
+        <form className="grid gap-4 rounded border border-gray-300 bg-white p-4 sm:grid-cols-2" onSubmit={handleCreateStore} noValidate>
+          <h2 className="text-base font-semibold sm:col-span-2">Add a store</h2>
           <div>
-            <label className="mb-1 block text-sm" htmlFor="store-name">Name</label>
-            <input className="w-full rounded border border-gray-300 px-3 py-2 text-sm" id="store-name" maxLength={60} name="name" onChange={handleFormChange} value={form.name} />
+            <label className="mb-1 block text-sm font-medium" htmlFor="store-name">Name</label>
+            <input className="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none" id="store-name" maxLength={60} name="name" onChange={handleFormChange} value={form.name} />
             {formErrors.name && <p className="mt-1 text-sm text-red-700">{formErrors.name}</p>}
           </div>
           <div>
-            <label className="mb-1 block text-sm" htmlFor="store-email">Email</label>
-            <input className="w-full rounded border border-gray-300 px-3 py-2 text-sm" id="store-email" name="email" onChange={handleFormChange} type="email" value={form.email} />
+            <label className="mb-1 block text-sm font-medium" htmlFor="store-email">Email</label>
+            <input className="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none" id="store-email" name="email" onChange={handleFormChange} type="email" value={form.email} />
             {formErrors.email && <p className="mt-1 text-sm text-red-700">{formErrors.email}</p>}
           </div>
           <div>
-            <label className="mb-1 block text-sm" htmlFor="store-address">Address</label>
-            <textarea className="w-full rounded border border-gray-300 px-3 py-2 text-sm" id="store-address" maxLength={400} name="address" onChange={handleFormChange} rows={2} value={form.address} />
+            <label className="mb-1 block text-sm font-medium" htmlFor="store-address">Address</label>
+            <textarea className="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none" id="store-address" maxLength={400} name="address" onChange={handleFormChange} rows={2} value={form.address} />
             {formErrors.address && <p className="mt-1 text-sm text-red-700">{formErrors.address}</p>}
           </div>
           <div>
-            <label className="mb-1 block text-sm" htmlFor="store-owner">Store owner</label>
-            <select className="w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm" id="store-owner" name="ownerId" onChange={handleFormChange} value={form.ownerId}>
+            <label className="mb-1 block text-sm font-medium" htmlFor="store-owner">Store owner</label>
+            <select className="w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-600 focus:outline-none" id="store-owner" name="ownerId" onChange={handleFormChange} value={form.ownerId}>
               <option value="">Select an owner</option>
               {owners.map((owner) => <option key={owner.id} value={owner.id}>{owner.name} ({owner.email})</option>)}
             </select>
@@ -177,7 +184,7 @@ const AdminStoresPage = () => {
             {owners.length === 0 && <p className="mt-1 text-sm text-gray-600">No store owners found.</p>}
           </div>
           <div className="flex items-end">
-            <button className="rounded bg-blue-700 px-4 py-2 text-sm text-white hover:bg-blue-800 disabled:opacity-60" disabled={saving || owners.length === 0} type="submit">
+            <button className="rounded border border-blue-700 bg-blue-700 px-4 py-2 text-sm text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:border-blue-400 disabled:bg-blue-400" disabled={saving || owners.length === 0} type="submit">
               {saving ? "Adding..." : "Add store"}
             </button>
           </div>
@@ -187,22 +194,33 @@ const AdminStoresPage = () => {
       </div>
 
       <div>
-        <h2 className="mb-4 text-base font-medium">Store list</h2>
-        <form className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" onSubmit={handleApplyFilters}>
-          <input className="rounded border border-gray-300 px-3 py-2 text-sm" name="name" onChange={handleFilterChange} placeholder="Filter by name" value={filters.name} />
-          <input className="rounded border border-gray-300 px-3 py-2 text-sm" name="email" onChange={handleFilterChange} placeholder="Filter by email" value={filters.email} />
-          <input className="rounded border border-gray-300 px-3 py-2 text-sm" name="address" onChange={handleFilterChange} placeholder="Filter by address" value={filters.address} />
-          <button className="w-fit rounded border border-gray-300 px-4 py-2 text-sm hover:bg-gray-50" type="submit">Apply filters</button>
+        <h2 className="mb-4 text-lg font-semibold text-gray-800">Store list</h2>
+        <form className="mb-4 grid gap-4 rounded border border-gray-300 bg-white p-4 sm:grid-cols-2 lg:grid-cols-4" onSubmit={handleApplyFilters}>
+          <div>
+            <label className="mb-1 block text-sm font-medium" htmlFor="filter-store-name">Name</label>
+            <input className="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none" id="filter-store-name" name="name" onChange={handleFilterChange} value={filters.name} />
+          </div>
+          <div>
+            <label className="mb-1 block text-sm font-medium" htmlFor="filter-store-email">Email</label>
+            <input className="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none" id="filter-store-email" name="email" onChange={handleFilterChange} value={filters.email} />
+          </div>
+          <div>
+            <label className="mb-1 block text-sm font-medium" htmlFor="filter-store-address">Address</label>
+            <input className="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none" id="filter-store-address" name="address" onChange={handleFilterChange} value={filters.address} />
+          </div>
+          <div className="flex items-end">
+            <button className="rounded border border-gray-300 bg-white px-4 py-2 text-sm hover:bg-gray-50" type="submit">Apply filters</button>
+          </div>
         </form>
-        {listError && <p className="mb-3 text-sm text-red-700">{listError}</p>}
-        {loading ? <p className="text-sm">Loading...</p> : (
-          <div className="overflow-x-auto">
-            <table className="min-w-full border-collapse border border-gray-200 text-left text-sm">
-              <thead className="bg-gray-100">
+        {listError && <div className="mb-4 rounded border border-gray-300 bg-white p-4 text-sm text-red-700">{listError}</div>}
+        {loading ? <div className="rounded border border-gray-300 bg-white p-4 text-sm text-gray-600">Loading...</div> : (
+          <div className="overflow-x-auto rounded border border-gray-300 bg-white">
+            <table className="min-w-full border-collapse text-left text-sm">
+              <thead className="bg-gray-100 text-gray-700">
                 <tr>
                   {["name", "email", "address", "rating"].map((field) => (
-                    <th className="whitespace-nowrap border-b border-gray-200 px-3 py-2 font-medium" key={field}>
-                      <button className="text-left" onClick={() => handleSort(field)} type="button">
+                    <th className="whitespace-nowrap border-b border-gray-300 px-4 py-3 font-semibold" key={field}>
+                      <button className="cursor-pointer text-left" onClick={() => handleSort(field)} type="button">
                         {field[0].toUpperCase() + field.slice(1)}{sortArrow(field)}
                       </button>
                     </th>
@@ -212,16 +230,16 @@ const AdminStoresPage = () => {
               <tbody>
                 {stores.map((store) => (
                   <tr className="hover:bg-gray-50" key={store.id}>
-                    <td className="border-b border-gray-200 px-3 py-2">{store.name}</td>
-                    <td className="border-b border-gray-200 px-3 py-2">{store.email}</td>
-                    <td className="border-b border-gray-200 px-3 py-2">{store.address}</td>
-                    <td className="border-b border-gray-200 px-3 py-2">
-                      {store.rating === null ? "No ratings yet" : Number(store.rating).toFixed(1)}
+                    <td className="border-b border-gray-200 px-4 py-3">{store.name}</td>
+                    <td className="border-b border-gray-200 px-4 py-3">{store.email}</td>
+                    <td className="border-b border-gray-200 px-4 py-3">{store.address}</td>
+                    <td className={`border-b border-gray-200 px-4 py-3 text-center ${store.rating === null ? "text-gray-600" : Number(store.rating) >= 4 ? "text-green-700" : Number(store.rating) >= 3 ? "text-amber-700" : "text-red-700"}`}>
+                      {store.rating === null ? "No ratings yet" : `${Number(store.rating).toFixed(1)} / 5`}
                     </td>
                   </tr>
                 ))}
                 {stores.length === 0 && (
-                  <tr><td className="px-3 py-4 text-gray-600" colSpan={4}>No stores found.</td></tr>
+                  <tr><td className="px-4 py-3 text-gray-600" colSpan={4}>No stores found.</td></tr>
                 )}
               </tbody>
             </table>
