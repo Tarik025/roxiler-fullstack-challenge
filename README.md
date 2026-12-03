@@ -1,16 +1,19 @@
 # Store Rating Platform
 
-Full-stack web application for rating registered stores (1–5) with role-based access for System Admin, Store Owner, and Normal User.
+Full-stack web application where users can browse registered stores and submit ratings (1 to 5), with role-based dashboards for System Admin, Store Owner, and Normal User.
 
-## Stack
-- Frontend: React (Vite), Tailwind CSS
-- Backend: Node.js, Express
-- Database: MySQL 8, Prisma ORM
+## Tech Stack
+- **Frontend:** React, Vite, React Router, Tailwind CSS
+- **Backend:** Node.js, Express
+- **Database:** MySQL 8, Prisma
 
-## Backend Setup
+## Prerequisites
+- Node.js (v20+)
+- MySQL 8+
 
-1. Create two MySQL databases (main DB and a shadow DB for Prisma migrations).
-2. Install dependencies and configure environment variables:
-   ```bash
-   cd backend
-   npm install
+## Database Setup
+
+1. Create two databases in MySQL (one main database and one shadow database for Prisma migrations):
+```sql
+CREATE DATABASE roxiler_fullstack_challenge;
+CREATE DATABASE roxiler_fullstack_challenge_shadow;

@@ -45,35 +45,36 @@ async function main() {
   const hash = await bcrypt.hash(password, 10);
 
   // names need to be 20+ characters because of the name validation
-  await addUser("Priya Radhakrishnan Menon", "admin@example.com", "12, Residency Road, Bengaluru, Karnataka 560025", "ADMIN", hash);
+  await addUser("Mohit Anand Srivastava", "admin@storerating.com", "Block C, Arera Colony, Bhopal", "ADMIN", hash);
 
-  const arjun = await addUser("Arjun Ramanathan Subramaniam", "arjun.owner@example.com", "24, 2nd Cross, Indiranagar, Bengaluru, Karnataka 560038", "OWNER", hash);
-  const meera = await addUser("Meera Lakshmi Narayanan", "meera.owner@example.com", "6, C-Scheme, Jaipur, Rajasthan 302001", "OWNER", hash);
+  const rajendra = await addUser("Rajendra Kumar Agrawal", "rajendra.agrawal@gmail.com", "45 MG Road, Indore, MP 452001", "OWNER", hash);
+  const sunita = await addUser("Sunita Devi Maheshwari", "sunita.maheshwari@yahoo.com", "12 Civil Lines, Jaipur", "OWNER", hash);
 
-  const aarav = await addUser("Aarav Vikram Deshpande", "aarav@example.com", "18, Lane 4, Koregaon Park, Pune, Maharashtra 411001", "USER", hash);
-  const ananya = await addUser("Ananya Rao Venkatesh", "ananya@example.com", "31, 5th Main, Jayanagar, Bengaluru, Karnataka 560041", "USER", hash);
-  const devansh = await addUser("Devansh Rajesh Kulkarni", "devansh@example.com", "9, Prabhat Road, Erandwane, Pune, Maharashtra 411004", "USER", hash);
-  const ishita = await addUser("Ishita Madhav Krishnamurthy", "ishita@example.com", "42, Alwarpet Street, Chennai, Tamil Nadu 600018", "USER", hash);
-  const rahul = await addUser("Rahul Kiran Bhattacharya", "rahul@example.com", "15, Southern Avenue, Kolkata, West Bengal 700029", "USER", hash);
-  const sneha = await addUser("Sneha Nair Krishnamurthy", "sneha@example.com", "7, Vazhuthacaud, Thiruvananthapuram, Kerala 695010", "USER", hash);
-  const varun = await addUser("Varun Prakash Balasubramanian", "varun@example.com", "56, Anna Nagar East, Chennai, Tamil Nadu 600102", "USER", hash);
-  const zoya = await addUser("Zoya Farheen Qureshi", "zoya@example.com", "22, Banjara Hills Road, Hyderabad, Telangana 500034", "USER", hash);
+  const rohit = await addUser("Rohit Mahendra Sharma", "rohit.sharma92@gmail.com", "H-23, Kolar Road, Bhopal 462042", "USER", hash);
+  const neha = await addUser("Neha Suresh Kumar Gupta", "neha.gupta@gmail.com", "Flat 302, Shree Apartments, Vijay Nagar, Indore", "USER", hash);
+  const amitabh = await addUser("Amitabh Prakash Joshi", "amitabhjoshi@gmail.com", "22 Model Town, Delhi 110009", "USER", hash);
+  const kavya = await addUser("Kavya Ramesh Iyer Nair", "kavya.iyer@gmail.com", "Plot 14, Baner Road, Pune", "USER", hash);
+  const sandeep = await addUser("Sandeep Singh Chauhan", "sandeep.chauhan@yahoo.com", "Near Railway Station, Gwalior", "USER", hash);
+  const farhan = await addUser("Farhan Ahmed Siddiqui", "farhan.siddiqui@gmail.com", "78 Old City Road, Bhopal 462001", "USER", hash);
+  const tanvi = await addUser("Tanvi Santosh Kulkarni", "tanvi.k@gmail.com", "B-9, Sector 5, Noida", "USER", hash);
+  await addUser("Harsh Vardhan Singh Rathore", "harsh.rathore@gmail.com", "Village Road, Sehore, MP", "USER", hash);
 
-  const store1 = await addStore("Indiranagar Daily Needs Store", "indiranagar.store@example.com", "100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038", arjun);
-  const store2 = await addStore("Mylapore Heritage Grocers", "mylapore.store@example.com", "Luz Church Road, Mylapore, Chennai, Tamil Nadu 600004", arjun);
-  const store3 = await addStore("Jaipur Evening Provisions", "cscheme.store@example.com", "C-Scheme Market Road, Jaipur, Rajasthan 302001", meera);
+  const store1 = await addStore("Agrawal Kirana and General Store", "agrawalkirana@gmail.com", "Shop 4, Palasia Market, Indore", rajendra);
+  const store2 = await addStore("Fresh Mart Super Bazaar", "freshmart.bhopal@yahoo.com", "Shop 12, 10 Number Market, Bhopal", rajendra);
+  const store3 = await addStore("Annapurna Provision Stores", "annapurna.stores@gmail.com", "Chaura Rasta, Jaipur", sunita);
 
-  await addRating(aarav, store1, 5);
-  await addRating(ananya, store1, 4);
-  await addRating(devansh, store1, 3);
-  await addRating(ishita, store1, 5);
+  await addRating(rohit, store1, 5);
+  await addRating(neha, store1, 4);
+  await addRating(amitabh, store1, 3);
+  await addRating(kavya, store1, 5);
+  await addRating(farhan, store1, 4);
 
-  await addRating(rahul, store2, 4);
-  await addRating(sneha, store2, 2);
-  await addRating(varun, store2, 5);
-  await addRating(zoya, store2, 3);
+  await addRating(rohit, store2, 4);
+  await addRating(sandeep, store2, 2);
+  await addRating(tanvi, store2, 5);
 
   // store3 have no ratings on purpose, to test "No ratings yet"
+  // harsh not rated anything
   console.log("done");
 }
 
