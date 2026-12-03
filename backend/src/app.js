@@ -2,6 +2,9 @@ import express from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import { authRouter } from "./routes/auth.routes.js";
+import { adminRouter } from "./routes/admin.routes.js";
+import { ownerRouter } from "./routes/owner.routes.js";
+import { storeRouter } from "./routes/store.routes.js";
 import { errorHandler, notFoundHandler } from "./middleware/error-handler.js";
 import { ApiError } from "./utils/api-error.js";
 
@@ -25,6 +28,9 @@ app.use((req, res, next) => {
 app.use(express.json());
 app.use(cookieParser());
 app.use("/api/auth", authRouter);
+app.use("/api/admin", adminRouter);
+app.use("/api/owner", ownerRouter);
+app.use("/api/stores", storeRouter);
 app.use(notFoundHandler);
 app.use(errorHandler);
 

@@ -1,8 +1,12 @@
 import bcrypt from "bcrypt";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import jwt from "jsonwebtoken";
 import { prisma } from "../config/prisma.js";
-import { ACCESS_TOKEN_EXPIRY, UserRoles } from "../config/constants.js";
+import {
+  ACCESS_TOKEN_EXPIRY,
+  REFRESH_TOKEN_EXPIRY,
+  UserRoles,
+} from "../config/constants.js";
 import { ApiError } from "../utils/api-error.js";
 
 const safeUserFields = {
@@ -17,6 +21,29 @@ const makeAccessToken = (userId) => {
   return jwt.sign({ id: userId }, process.env.ACCESS_TOKEN_SECRET, {
     expiresIn: ACCESS_TOKEN_EXPIRY,
   });
+};
+
+const makeRefreshToken = (userId) => {
+  return jwt.sign({ id: userId }, process.env.REFRESH_TOKEN_SECRET, {
+    expiresIn: REFRESH_TOKEN_EXPIRY,
+    jwtid: randomUUID(),
+  });
+};
+
+const hashRefreshToken = (refreshToken) => {
+  return createHash("sha256").update(refreshToken).digest("hex");
+};
+
+const createSessionTokens = async (userId) => {
+  const accessToken = makeAccessToken(userId);
+  const refreshToken = makeRefreshToken(userId);
+
+  await prisma.user.update({
+    where: { id: userId },
+    data: { refreshTokenHash: hashRefreshToken(refreshToken) },
+  });
+
+  return { accessToken, refreshToken };
 };
 
 const createUser = async ({ name, email, address, password }) => {
@@ -47,22 +74,51 @@ const createUser = async ({ name, email, address, password }) => {
 };
 
 const loginUser = async ({ email, password }) => {
-  const user = await prisma.user.findUnique({ where: { email } });
+  const user = await prisma.user.findUnique({
+    where: { email },
+    select: { ...safeUserFields, passwordHash: true },
+  });
 
   if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
     throw new ApiError(401, "Invalid email or password");
   }
 
-  return {
-    user: {
-      id: user.id,
-      name: user.name,
-      email: user.email,
-      address: user.address,
-      role: user.role,
-    },
-    accessToken: makeAccessToken(user.id),
-  };
+  const tokens = await createSessionTokens(user.id);
+
+  const { passwordHash, ...safeUser } = user;
+  return { user: safeUser, ...tokens };
+};
+
+const refreshSession = async (refreshToken) => {
+  if (!refreshToken) {
+    throw new ApiError(401, "Refresh token is required");
+  }
+
+  let decoded;
+
+  try {
+    decoded = jwt.verify(refreshToken, process.env.REFRESH_TOKEN_SECRET);
+  } catch {
+    throw new ApiError(401, "Invalid or expired refresh token");
+  }
+
+  if (!decoded || !Number.isInteger(decoded.id)) {
+    throw new ApiError(401, "Invalid refresh token");
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { id: decoded.id },
+    select: { ...safeUserFields, refreshTokenHash: true },
+  });
+
+  if (!user || user.refreshTokenHash !== hashRefreshToken(refreshToken)) {
+    throw new ApiError(401, "Invalid refresh token");
+  }
+
+  const tokens = await createSessionTokens(user.id);
+
+  const { refreshTokenHash, ...safeUser } = user;
+  return { user: safeUser, ...tokens };
 };
 
 const changePassword = async ({ userId, currentPassword, newPassword }) => {
@@ -102,9 +158,7 @@ const clearRefreshTokenHash = async (refreshToken) => {
     return;
   }
 
-  const refreshTokenHash = createHash("sha256")
-    .update(refreshToken)
-    .digest("hex");
+  const refreshTokenHash = hashRefreshToken(refreshToken);
 
   await prisma.user.updateMany({
     where: { refreshTokenHash },
@@ -112,4 +166,10 @@ const clearRefreshTokenHash = async (refreshToken) => {
   });
 };
 
-export { changePassword, clearRefreshTokenHash, createUser, loginUser };
+export {
+  changePassword,
+  clearRefreshTokenHash,
+  createUser,
+  loginUser,
+  refreshSession,
+};

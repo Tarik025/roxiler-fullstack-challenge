@@ -10,6 +10,7 @@ import {
   getCurrentUser,
   login,
   logout,
+  refresh,
   signup,
   updatePassword,
 } from "../controllers/auth.controller.js";
@@ -18,6 +19,7 @@ const router = Router();
 
 router.post("/signup", userSignupValidator(), validate, signup);
 router.post("/login", userLoginValidator(), validate, login);
+router.post("/refresh", refresh);
 router.get("/me", verifyJWT, getCurrentUser);
 router.patch("/change-password", verifyJWT, userChangePasswordValidator(), validate, updatePassword);
 router.post("/logout", logout);
