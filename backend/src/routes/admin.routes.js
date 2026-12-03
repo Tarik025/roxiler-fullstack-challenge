@@ -4,11 +4,11 @@ import { allowRoles } from "../middleware/allow-roles.js";
 import { validate } from "../middleware/validate.js";
 import { UserRoles } from "../config/constants.js";
 import {
-  adminCreateStoreRules,
-  adminCreateUserRules,
-  storeListRules,
-  userDetailsRules,
-  userListRules,
+  adminCreateStoreValidator,
+  adminCreateUserValidator,
+  storeListValidator,
+  userDetailsValidator,
+  userListValidator,
 } from "../validators/admin.validator.js";
 import {
   addStore,
@@ -29,7 +29,7 @@ router.post("/users", adminCreateUserValidator(), validate, addUser);
 router.get("/users", userListValidator(), validate, users);
 router.get("/users/:userId", userDetailsValidator(), validate, userDetails);
 
-router.post("/stores", adminCreateStoreRules, validate, addStore);
-router.get("/stores", storeListRules, validate, stores);
+router.post("/stores", adminCreateStoreValidator(), validate, addStore);
+router.get("/stores", storeListValidator(), validate, stores);
 
 export { router as adminRouter };

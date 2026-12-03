@@ -51,6 +51,8 @@ const userSignupValidator = () => {
 const userLoginValidator = () => {
   return [
     body("email")
+      .isString()
+      .withMessage("Email must be a string")
       .trim()
       .notEmpty()
       .withMessage("Email is required")
