@@ -100,6 +100,11 @@ The seed makes these accounts, and all of them use the `SEED_PASSWORD` from your
 
 There are 3 stores. Rajendra has two and Sunita has one. Sunita's store has no ratings, so I can check how an empty rating looks.
 
+## Screenshots
+![Admin users](screenshots/admin-users.png)
+![Store list](screenshots/user-stores.png)
+![Owner ratings](screenshots/owner-ratings.png)
+
 ## Folders
 
 ```text
