@@ -22,6 +22,13 @@ const AuthProvider = ({ children }) => {
     loadUser();
   }, []);
 
+  useEffect(() => {
+    const clearUser = () => setUser(null);
+    window.addEventListener("auth:session-expired", clearUser);
+
+    return () => window.removeEventListener("auth:session-expired", clearUser);
+  }, []);
+
   return (
     <AuthContext.Provider value={{ user, setUser, loading }}>
       {children}
