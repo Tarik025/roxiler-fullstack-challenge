@@ -1,0 +1,61 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Role {
+  ADMIN
+  USER
+  OWNER
+}
+
+model User {
+  id               Int       @id @default(autoincrement())
+  name             String    @db.VarChar(60)
+  email            String    @unique @db.VarChar(255)
+  address          String    @db.VarChar(400)
+  passwordHash     String    @db.VarChar(255)
+  role             Role
+  refreshTokenHash String?   @db.VarChar(64)
+  createdAt        DateTime  @default(now()) @db.DateTime(3)
+  updatedAt        DateTime  @updatedAt @db.DateTime(3)
+
+  ownedStores      Store[]   @relation("StoreOwner")
+  ratings          Rating[]
+}
+
+model Store {
+  id        Int       @id @default(autoincrement())
+  name      String    @db.VarChar(60)
+  email     String    @unique @db.VarChar(255)
+  address   String    @db.VarChar(400)
+  ownerId   Int
+  createdAt DateTime  @default(now()) @db.DateTime(3)
+  updatedAt DateTime  @updatedAt @db.DateTime(3)
+
+  owner     User      @relation("StoreOwner", fields: [ownerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  ratings   Rating[]
+
+  @@index([ownerId])
+}
+
+model Rating {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  storeId   Int
+  rating    Int       @db.TinyInt
+  createdAt DateTime  @default(now()) @db.DateTime(3)
+  updatedAt DateTime  @updatedAt @db.DateTime(3)
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  store     Store     @relation(fields: [storeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([userId, storeId])
+  @@index([storeId])
+}
